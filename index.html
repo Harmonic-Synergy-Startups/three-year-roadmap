@@ -159,7 +159,7 @@ footer.site{text-align:center;font-size:12px;color:var(--sub);margin-top:24px}
 // Kindle読者（まとめページから ?from=member（旧 ?from=kindle も可） で来た人）は登録済みなので直接ウェビナーへ、それ以外は登録ページへ
 (function () {
   var K = "hss_from_kindle", kindle = false;
-  try { if (/[?&]from=(member|kindle)(&|$)/.test(location.search)) localStorage.setItem(K, "1"); kindle = localStorage.getItem(K) === "1"; } catch (e) {}
+  try { if (/[?&]from=note(&|$)/.test(location.search)) localStorage.removeItem("hss_from_kindle"); if (/[?&]from=(member|kindle)(&|$)/.test(location.search)) localStorage.setItem(K, "1"); kindle = localStorage.getItem(K) === "1"; } catch (e) {}
   if (!kindle) return;
   document.querySelectorAll("a[data-webinar]").forEach(function (a) { a.href = "https://www.hsstartups.com/funnel001/free-present-webiner001"; });
 })();
